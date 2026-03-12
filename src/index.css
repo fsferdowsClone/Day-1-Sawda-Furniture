@@ -13,10 +13,30 @@
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+    cursor: none;
+  }
   body {
     @apply bg-bg-primary text-ink-primary font-sans antialiased selection:bg-accent selection:text-bg-primary;
     overflow-x: hidden;
+    cursor: none;
   }
+  a, button, [role="button"] {
+    cursor: none;
+  }
+}
+
+.cursor-dot {
+  @apply fixed top-0 left-0 w-2 h-2 bg-accent rounded-full pointer-events-none z-[999] mix-blend-difference;
+}
+
+.cursor-outline {
+  @apply fixed top-0 left-0 w-10 h-10 border border-accent/30 rounded-full pointer-events-none z-[998] transition-transform duration-300 ease-out;
+}
+
+.text-reveal {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
 }
 
 .glass {
